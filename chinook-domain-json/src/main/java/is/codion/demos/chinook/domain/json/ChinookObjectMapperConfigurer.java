@@ -42,8 +42,14 @@ public final class ChinookObjectMapperConfigurer extends EntityObjectMapper.Abst
 		builder.parameter(Invoice.UPDATE_TOTALS, new TypeReference<>() {})
 						.parameter(Track.RAISE_PRICE, RaisePriceParameters.class)
 						.parameter(Playlist.RANDOM_PLAYLIST, RandomPlaylistParameters.class)
-						.parameter(Customer.REPORT, new TypeReference<>() {})
-						.returnType(Customer.REPORT, new TypeReference<>() {})
+						.parameter(Customer.REPORT_PDF, new TypeReference<>() {})
+						.returnType(Customer.REPORT_PDF, new TypeReference<>() {})
+						.parameter(Customer.REPORT_PRINT, new TypeReference<>() {})
+						.returnType(Customer.REPORT_PRINT, new TypeReference<>() {})
+						.parameter(Invoice.REPORT_PDF, new TypeReference<>() {})
+						.returnType(Invoice.REPORT_PDF, new TypeReference<>() {})
+						.parameter(Invoice.REPORT_PRINT, new TypeReference<>() {})
+						.returnType(Invoice.REPORT_PRINT, new TypeReference<>() {})
 						.returnType(Track.RAISE_PRICE, new TypeReference<>() {})
 						.returnType(Playlist.RANDOM_PLAYLIST, Entity.class);
 	}
