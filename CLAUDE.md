@@ -90,7 +90,7 @@ public interface Chinook {
 - `EntityType` - identifies an entity (maps to a table)
 - `Column<T>` - typed column definition (`longColumn`, `stringColumn`, `bigDecimalColumn`, `localDateColumn`, etc.)
 - `ForeignKey` - relationship between entities
-- `Attribute<T>` - non-column attribute (e.g., denormalized values)
+- `Property<T>` - attribute which is neither a column nor a foreign key (e.g., denormalized values)
 - `FunctionType<C, P, R>` / `ProcedureType<C, P>` - database operations
 - `ConditionType` - custom WHERE clause conditions
 - `DerivedValue<T>` - computed from other attributes (e.g., `InvoiceLineTotal`)
@@ -144,7 +144,7 @@ EntityDefinition artist() {
 **Other domain classes:**
 - `ChinookAuthenticator` - RMI auth via `chinook.users` table (username + password hash)
 - `MigrationManager` / `MigrationDomain` - schema migration system (V1, V2, V3 SQL scripts)
-- `ChinookObjectMapperFactory` - JSON serialization config for operation parameters
+- `ChinookObjectMapperConfigurer` - JSON serialization config for operation parameters
 
 **Service loader registration:** `META-INF/services/is.codion.framework.domain.Domain` -> `ChinookImpl`
 
