@@ -30,10 +30,6 @@ class ChinookApplicationModel private constructor(
     )
 
     init {
-        // The connection stands, so the local database - if that is what we connected to - is seeded. Recording
-        // it here rather than at connect means a kill in between costs a needless re-seed, which is the safe way
-        // for that to be wrong.
-        ChinookConnection.seeded()
         // The three root tables; details refresh on master selection. As ChinookAppModel does in Swing.
         models().get().forEach { it.tableModel().items().refresh() }
     }

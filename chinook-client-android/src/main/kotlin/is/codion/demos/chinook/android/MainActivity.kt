@@ -12,24 +12,23 @@ import androidx.compose.ui.Modifier
 import androidx.fragment.app.FragmentActivity
 import `is`.codion.android.common.ui.CodionTheme
 import `is`.codion.android.framework.ui.EntityApplication
-import `is`.codion.common.utilities.user.User
 import `is`.codion.demos.chinook.android.model.ChinookConnection
 import `is`.codion.demos.chinook.android.ui.ChinookApplicationView
 import `is`.codion.demos.chinook.android.ui.ReportLauncher
-import `is`.codion.demos.chinook.domain.api.Chinook.DOMAIN
+import `is`.codion.demos.chinook.domain.ChinookImpl
 
 // The application is ChinookApplicationView / ChinookApplicationModel, mirroring the Swing ChinookAppPanel /
-// ChinookAppModel; which database it talks to is ChinookConnection. What is left here is the Activity's own
+// ChinookAppModel; which server it talks to is ChinookConnection. What is left here is the Activity's own
 // business: edge-to-edge, the theme, and setContent.
 
-// The front door. ChinookConnection::configure runs when Content first composes - a Context in hand, before the
-// connection is built - so nothing about the database needs an Activity. Holds no live state and captures no
-// Context, so it is safe as a top-level value.
+// The front door. ChinookConnection.configure() runs when Content first composes, before the connection is built,
+// so nothing about the server needs an Activity. Holds no live state and captures no Context, so it is safe as a
+// top-level value.
 private val chinookApplication = EntityApplication.builder(::ChinookApplicationView)
-    .domain(DOMAIN)
-    .configure(ChinookConnection::configure)
-    // Not read back from CLIENT_CONNECTION_TYPE: configure() is what sets that, and it has not run yet.
-    .user(if (ChinookConnection.HTTP) null else User.user("sa"))
+    // The domain by instance, its definitions built in-process: Android can not deserialize the lambdas of the
+    // server's, which an HTTP connection otherwise fetches, where none is found via ServiceLoader.
+    .domain(ChinookImpl())
+    .configure { ChinookConnection.configure() }
     .credentialStorage(true)
     .build()
 
