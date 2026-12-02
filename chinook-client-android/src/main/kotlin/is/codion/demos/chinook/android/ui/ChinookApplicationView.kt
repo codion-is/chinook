@@ -3,7 +3,6 @@ package `is`.codion.demos.chinook.android.ui
 import `is`.codion.android.framework.model.AndroidEntityModel
 import `is`.codion.android.framework.ui.*
 import `is`.codion.demos.chinook.android.model.ChinookApplicationModel
-import `is`.codion.demos.chinook.android.model.ChinookConnection
 import `is`.codion.demos.chinook.domain.api.Chinook.*
 import `is`.codion.framework.db.EntityConnection
 
@@ -141,33 +140,26 @@ class ChinookApplicationView private constructor(model: ChinookApplicationModel)
                 // The Android counterpart of the Swing CustomerTablePanel PRINT control, reached from the action
                 // bar's actions overflow.
                 table = EntityTableView(customerModel.tableModel()) {
-                    // Reports are filled server-side and returned as PDF bytes, so they exist only over HTTP — the
-                    // on-device database has no server to fill them and this client carries no JasperReports. See Reports.kt.
-                    if (ChinookConnection.HTTP) {
-                        control(customerReportControl(customerModel.tableModel()))
-                    }
+                    // Filled server-side and returned as PDF bytes, this client carrying no JasperReports. See Reports.kt.
+                    control(customerReportControl(customerModel.tableModel()))
                 },
             ) { splitInLandscape = true }
 
             val invoiceModel = customerModel.detail().get(Invoice.TYPE)
             // "Invoice…" (Invoice.REPORT_PDF, filled server-side) opening in the device's PDF viewer, offered from
             // both of this view's actions overflows — the table's over the selected invoices, one page each, and the
-            // form's over the one record it is on. The same report, gated differently: see Reports.kt.
+            // form's over the one record it is on. See Reports.kt.
             val invoiceView = EntityView(
                 invoiceModel,
                 // The same invoice report as a form action (Config.control), so an invoice can be printed from the
                 // record you are looking at and not only from the table — enabled once it exists, an uninserted
                 // invoice having no id to fill a report against.
                 edit = EntityEditView(invoiceModel.editModel()) {
-                    if (ChinookConnection.HTTP) {
-                        control(invoiceReportControl(invoiceModel.editModel()))
-                    }
+                    control(invoiceReportControl(invoiceModel.editModel()))
                 },
                 table = EntityTableView(invoiceModel.tableModel()) {
                     hidden(Invoice.INSERT_TIME, Invoice.INSERT_USER)
-                    if (ChinookConnection.HTTP) {
-                        control(invoiceReportControl(invoiceModel.tableModel()))
-                    }
+                    control(invoiceReportControl(invoiceModel.tableModel()))
                 },
             )
             invoiceView.detail().add(EntityView(invoiceModel.detail().get(InvoiceLine.TYPE)))

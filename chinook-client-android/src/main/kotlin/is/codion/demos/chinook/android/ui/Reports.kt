@@ -74,11 +74,8 @@ private fun reportControl(
 		.build()
 }
 
-// The three report actions below are offered ONLY over HTTP (ChinookConnection.HTTP), which is why the call sites
-// register them conditionally rather than always. The reports are filled server-side and returned as PDF bytes, so an
-// HTTP client needs neither JasperReports nor the .jasper files - which is what makes them viable on a phone at all.
-// The on-device H2 connection has no server to fill them: it would have to do it in-process, and this client carries
-// neither the library nor the reports. Better an action that is absent offline than one that is present and fails.
+// The reports below are filled server-side and returned as PDF bytes, so this client needs neither JasperReports nor
+// the .jasper files - which is what makes them viable on a phone at all.
 
 /** The "Customer report…" table action — a customer report over the selected customers (Customer.REPORT_PDF). */
 internal fun customerReportControl(tableModel: AndroidEntityTableModel): Control =

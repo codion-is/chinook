@@ -4,8 +4,8 @@
     <!-- Required for the HTTP EntityConnection to reach the Chinook EntityService. -->
     <uses-permission android:name="android.permission.INTERNET"/>
 
-    <!-- usesCleartextTraffic permits the plain-HTTP local-server mode (MainActivity's USE_CLOUD = false). Harmless
-         for the cloud (HTTPS) mode — it only *permits* cleartext, doesn't force it. Drop it for a production
+    <!-- usesCleartextTraffic permits a plain-HTTP local server (ChinookConnection's HOSTNAME a LAN address). Harmless
+         for the cloud (HTTPS) server — it only *permits* cleartext, doesn't force it. Drop it for a production
          HTTPS-only build. -->
     <application
             android:label="Chinook"
