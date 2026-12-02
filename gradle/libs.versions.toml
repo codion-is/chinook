@@ -1,5 +1,5 @@
 [versions]
-codion = "0.18.95"
+codion = "0.18.96"
 flatlaf = "3.8"
 h2 = "2.5.252"
 javalin = "7.3.0"
