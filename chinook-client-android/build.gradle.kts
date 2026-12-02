@@ -1,9 +1,9 @@
 plugins {
     // AGP 9 has built-in Kotlin support, so org.jetbrains.kotlin.android is not applied.
-    id("com.android.application") version "9.1.1"
+    id("com.android.application") version "9.3.3"
     // The compose compiler, versioned with Kotlin. Not org.jetbrains.compose: this app is Android-only, and its Compose
     // artifacts come from the compose-bom that codion-android-framework-ui exports, as they do in that library itself.
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.10"
+    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
 }
 
 android {
@@ -11,10 +11,11 @@ android {
     // 37 because codion-android-framework-ui's AAR now declares minCompileSdk=37, which AGP enforces at
     // checkDebugAarMetadata. Unrelated to minSdk below: this is only what the app compiles against.
     compileSdk = 37
+    compileSdkMinor = 1
 
     defaultConfig {
         applicationId = "is.codion.demos.chinook.android"
-        minSdk = 26
+        minSdk = 34
         targetSdk = 35
         versionCode = 1
         versionName = version.toString()
@@ -50,7 +51,7 @@ dependencies {
     // setContent, SystemBarStyle and enableEdgeToEdge from activity; FragmentActivity from fragment, which
     // BiometricPrompt needs as its host.
     implementation("androidx.activity:activity-compose:1.13.0")
-    implementation("androidx.fragment:fragment:1.9.0")
+    implementation("androidx.fragment:fragment:1.9.1")
 
     implementation(project(":chinook-domain"))
     implementation(project(":chinook-domain-json"))
