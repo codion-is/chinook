@@ -34,7 +34,6 @@ application {
         "-Xmx512m",
         "-Dcodion.db.url=jdbc:h2:mem:h2db",
         "-Dcodion.db.initScripts=classpath:create_schema.sql",
-        "-Dcodion.db.countQueries=true",
         "-Dchinook.service.port=${servicePort}"
     )
 }

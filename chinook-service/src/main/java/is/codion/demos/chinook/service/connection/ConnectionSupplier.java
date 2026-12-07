@@ -43,7 +43,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 
 import static is.codion.framework.db.local.LocalEntityConnection.localEntityConnection;
-import static java.lang.System.currentTimeMillis;
 import static org.slf4j.LoggerFactory.getLogger;
 
 public final class ConnectionSupplier implements Supplier<LocalEntityConnection> {
@@ -61,8 +60,12 @@ public final class ConnectionSupplier implements Supplier<LocalEntityConnection>
 					// Relies on codion-plugin-hikari-pool being on the classpath
 					database.createConnectionPool(ConnectionPoolFactory.instance(), USER);
 
+	// The statistics count from the start, the rates
+	// derived from the difference since the last print
+	private ConnectionPoolStatistics lastPoolStatistics = connectionPool.statistics(-1);
+	private Database.Statistics lastDatabaseStatistics = database.statistics();
+
 	public ConnectionSupplier() {
-		connectionPool.collectCheckOutTimes(true);
 		LOG.info("Database: {}", database.url());
 		LOG.info("Connection pool: {}", connectionPool.user());
 		LOG.info("Domain: {}", domain.type().name());
@@ -88,17 +91,25 @@ public final class ConnectionSupplier implements Supplier<LocalEntityConnection>
 	}
 
 	private void printStatistics() {
-		ConnectionPoolStatistics poolStatistics =
-						// fetch statistics collected since last time we fetched
-						connectionPool.statistics(currentTimeMillis() - STATISTICS_PRINT_RATE * 1_000);
+		// -1 for no snapshot
+		ConnectionPoolStatistics poolStatistics = connectionPool.statistics(-1);
+		long requests = poolStatistics.requests() - lastPoolStatistics.requests();
+		long checkOutTime = poolStatistics.checkOutTime() - lastPoolStatistics.checkOutTime();
 		System.out.println("#### Connection Pool ############");
-		System.out.println("# Requests per second: " + poolStatistics.requestsPerSecond());
-		System.out.println("# Average check out time: " + poolStatistics.averageTime() + " ms");
+		System.out.println("# Requests per second: " + perSecond(requests, poolStatistics.timestamp() - lastPoolStatistics.timestamp()));
+		System.out.println("# Average check out time: " + (requests == 0 ? 0 : checkOutTime / requests) + " microseconds");
 		System.out.println("# Size: " + poolStatistics.size() + ", in use: " + poolStatistics.inUse());
-		System.out.println("#### Database ###################");
 		Database.Statistics databaseStatistics = database.statistics();
-		System.out.println("# Queries per second: " + databaseStatistics.queriesPerSecond());
+		long queries = databaseStatistics.queries() - lastDatabaseStatistics.queries();
+		System.out.println("#### Database ###################");
+		System.out.println("# Queries per second: " + perSecond(queries, databaseStatistics.timestamp() - lastDatabaseStatistics.timestamp()));
 		System.out.println("#################################");
+		lastPoolStatistics = poolStatistics;
+		lastDatabaseStatistics = databaseStatistics;
+	}
+
+	private static long perSecond(long count, long millis) {
+		return millis == 0 ? 0 : Math.round(count * 1_000d / millis);
 	}
 
 	private static final class ServiceDomain extends DomainModel {
