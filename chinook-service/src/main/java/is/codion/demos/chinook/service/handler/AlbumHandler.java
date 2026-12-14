@@ -65,7 +65,7 @@ public final class AlbumHandler extends AbstractHandler {
 
 	public void byArtistName(Context context) {
 		try (var connection = connection()) {
-			var artistIds = connection.select(Artist.ID,
+			var artistIds = connection.values(Artist.ID,
 							Artist.NAME.equalToIgnoreCase(context.pathParam("name")));
 			context.status(HttpStatus.OK_200)
 							.result(mapper().writeValueAsString(

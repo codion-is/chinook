@@ -70,7 +70,6 @@ application {
         //Database configuration
         "-Dcodion.db.url=jdbc:h2:mem:h2db",
         "-Dcodion.db.initScripts=classpath:create_schema.sql",
-        "-Dcodion.db.countQueries=true",
         //A connection pool based on this user is created on startup
         "-Dcodion.server.pool.users=scott:tiger",
         //Client logging disabled by default
