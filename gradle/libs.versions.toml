@@ -1,7 +1,7 @@
 [versions]
-codion = "0.18.98"
+codion = "0.18.99"
 flatlaf = "3.8"
-h2 = "2.5.252"
+h2 = "2.6.260"
 javalin = "7.3.0"
 jackson = "2.23.0"
 jasperreports = "7.0.6"
